@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberBohemio — Un archivo cultural de Pedro Garciarena</title>
+<meta name="description" content="CyberBohemio: producción musical, dirección conceptual, diseño visual y registro audiovisual para músicos, bandas y proyectos culturales.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&amp;display=swap">
+
+<style>
+/* =========================================================
+   CYBERBOHEMIO — design tokens
+   ========================================================= */
+:root{
+  --bg:#0A0A0A;
+  --bg-elevated:#121210;
+  --bg-elevated-2:#19180f;
+  --text:#E8E0D4;
+  --text-dim: rgba(232,224,212,.62);
+  --text-faint: rgba(232,224,212,.36);
+  --accent:#C8FF00;
+  --accent-text:#C8FF00;
+  --accent-ink:#0A0A0A;
+  --line: rgba(232,224,212,.14);
+  --line-soft: rgba(232,224,212,.07);
+  --scrim-top: rgba(10,10,10,.65);
+  --scrim-bottom: rgba(10,10,10,.92);
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+
+  --font-display:'Clash Display','Inter',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+
+  --maxw: 1320px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+[data-theme="light"]{
+  --bg:#F1ECDF;
+  --bg-elevated:#E8E1CE;
+  --bg-elevated-2:#DCD3B9;
+  --text:#15140E;
+  --text-dim: rgba(21,20,14,.66);
+  --text-faint: rgba(21,20,14,.42);
+  --accent-text:#5C6E00;
+  --accent-ink:#0A0A0A;
+  --line: rgba(21,20,14,.16);
+  --line-soft: rgba(21,20,14,.08);
+  --scrim-top: rgba(241,236,223,.55);
+  --scrim-bottom: rgba(241,236,223,.95);
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.18);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+img,video{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font-family:inherit; cursor:pointer; }
+::selection{ background:var(--accent); color:var(--accent-ink); }
+
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-left:var(--pad);
+  padding-right:var(--pad);
+}
+
+/* type helpers */
+.h-display{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; line-height:1.04; }
+.mono{ font-family:var(--font-mono); }
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  display:flex;
+  align-items:center;
+  gap:.6em;
+}
+.eyebrow .accent-text{ color:var(--accent-text); }
+
+.section{
+  position:relative;
+  padding:clamp(72px,11vw,128px) 0;
+  border-top:1px solid var(--line-soft);
+}
+.section-head{
+  max-width:760px;
+  margin-bottom:clamp(32px,5vw,56px);
+}
+.section-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1.9rem, 3.4vw, 3.1rem);
+  line-height:1.08;
+  margin:.5em 0 .5em;
+  letter-spacing:-0.01em;
+}
+.section-text{
+  font-size:1.02rem;
+  color:var(--text-dim);
+  max-width:580px;
+  margin:0;
+}
+
+/* rec dot */
+.rec-dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 0 rgba(200,255,0,.5);
+  animation:pulse 1.6s ease-in-out infinite;
+  flex:none;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(200,255,0,.45); }
+  70%{ box-shadow:0 0 0 7px rgba(200,255,0,0); }
+  100%{ box-shadow:0 0 0 0 rgba(200,255,0,0); }
+}
+
+/* archive tag — used over images/video as a discreet metadata overlay */
+.archive-tag{
+  position:absolute;
+  font-family:var(--font-mono);
+  font-size:.64rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#E8E0D4;
+  background:rgba(10,10,10,.5);
+  border:1px solid rgba(232,224,212,.18);
+  padding:.32em .6em;
+  border-radius:2px;
+  backdrop-filter:blur(3px);
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.archive-tag.tl{ top:12px; left:12px; }
+.archive-tag.tr{ top:12px; right:12px; }
+.archive-tag.bl{ bottom:12px; left:12px; }
+.archive-tag.br{ bottom:12px; right:12px; }
+
+/* buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:.85em 1.5em;
+  border-radius:2px;
+  border:1px solid var(--line);
+  transition:background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+}
+.btn-fill{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent);
+  font-weight:600;
+}
+.btn-fill:hover{ transform:translateY(-2px); }
+.btn-ghost{ color:var(--text); }
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent-text); }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px var(--pad);
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background .35s ease, border-color .35s ease, padding .35s ease;
+}
+.site-header.is-scrolled{
+  background:var(--bg);
+  border-bottom-color:var(--line);
+  padding-top:12px;
+  padding-bottom:12px;
+}
+.brand{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.05rem;
+  letter-spacing:.01em;
+}
+.brand span{ color:var(--accent-text); }
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:clamp(20px,3vw,40px);
+}
+.nav-links a{
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  position:relative;
+  padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0; bottom:0;
+  width:0; height:1px;
+  background:var(--accent);
+  transition:width .25s ease;
+}
+.nav-links a:hover{ color:var(--text); }
+.nav-links a:hover::after{ width:100%; }
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.theme-toggle{
+  width:38px; height:38px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:border-color .25s ease, color .25s ease;
+}
+.theme-toggle:hover{ border-color:var(--accent); color:var(--accent-text); }
+.theme-toggle svg{ width:17px; height:17px; }
+.theme-toggle .i-sun{ display:none; }
+[data-theme="light"] .theme-toggle .i-moon{ display:none; }
+[data-theme="light"] .theme-toggle .i-sun{ display:block; }
+
+.menu-toggle{
+  display:none;
+  width:38px; height:38px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--text);
+  border-radius:50%;
+  align-items:center;
+  justify-content:center;
+}
+.menu-toggle svg{ width:16px; height:16px; }
+
+.mobile-nav{
+  position:fixed;
+  inset:0;
+  top:0;
+  background:var(--bg);
+  z-index:99;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:28px;
+  padding:0 var(--pad);
+  transform:translateY(-8px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.mobile-nav.is-open{
+  display:flex;
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.mobile-nav a{
+  font-family:var(--font-display);
+  font-size:1.9rem;
+  font-weight:500;
+  color:var(--text);
+}
+.mobile-nav .mobile-meta{
+  margin-top:24px;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--text-faint);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+@media (max-width:900px){
+  .nav-links{ display:none; }
+  .menu-toggle{ display:flex; }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative;
+  height:100vh;
+  min-height:560px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+  background:#000;
+}
+.hero-media{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.85;
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg, var(--scrim-top) 0%, rgba(10,10,10,.25) 38%, rgba(10,10,10,.55) 68%, var(--scrim-bottom) 100%);
+  z-index:1;
+}
+[data-theme="light"] .hero-scrim{
+  background:
+    linear-gradient(180deg, rgba(10,10,10,.45) 0%, rgba(10,10,10,.3) 38%, rgba(10,10,10,.55) 68%, var(--scrim-bottom) 100%);
+}
+
+.hero-tag{
+  position:absolute;
+  z-index:2;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#E8E0D4;
+  display:flex;
+  align-items:center;
+  gap:.5em;
+}
+.hero-tag.rec{ top:90px; left:var(--pad); }
+.hero-tag.tc{ top:90px; right:var(--pad); }
+.hero-tag.coords{ bottom:34px; left:var(--pad); }
+.hero-tag.file{ bottom:34px; right:var(--pad); }
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:0 var(--pad) 88px;
+  max-width:980px;
+}
+.hero-kicker{
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(232,224,212,.8);
+  margin-bottom:18px;
+  display:block;
+}
+.hero-kicker strong{ color:var(--accent); font-weight:600; }
+.hero-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2.3rem, 6vw, 5.1rem);
+  line-height:1.03;
+  letter-spacing:-0.015em;
+  color:#F4F0E6;
+  margin:0 0 22px;
+  max-width:14ch;
+}
+.hero-sub{
+  font-size:clamp(1rem,1.6vw,1.18rem);
+  color:rgba(232,224,212,.82);
+  max-width:560px;
+  margin:0 0 32px;
+}
+.hero-services{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:36px;
+}
+.hero-services span{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#E8E0D4;
+  border:1px solid rgba(232,224,212,.28);
+  padding:.5em .9em;
+  border-radius:99px;
+}
+.hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.scroll-cue{
+  position:absolute;
+  z-index:2;
+  right:var(--pad);
+  bottom:34px;
+  display:none;
+}
+@media (min-width:640px){
+  .scroll-cue{ display:flex; }
+}
+
+/* =========================================================
+   SHARED: horizontal scroll rows
+   ========================================================= */
+.scroll-row{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  padding:4px var(--pad) 28px;
+  margin:0 calc(var(--pad) * -1);
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.scroll-row::-webkit-scrollbar{ display:none; }
+.scroll-row > *{ scroll-snap-align:start; flex:none; }
+
+.card-media{
+  position:relative;
+  overflow:hidden;
+  border-radius:3px;
+  background:var(--bg-elevated);
+  border:1px solid var(--line-soft);
+}
+.card-media img,
+.card-media video{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.card-media:hover img,
+.card-media:hover video{ transform:scale(1.045); }
+.card-media-grad{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(10,10,10,0) 55%, rgba(10,10,10,.55) 100%);
+  pointer-events:none;
+}
+
+/* section 02 — gallery */
+.gallery-02 .card-media{ width:300px; height:380px; }
+.section-02-grid{
+  display:grid;
+  grid-template-columns:0.85fr 1.15fr;
+  gap:clamp(28px,5vw,72px);
+  align-items:start;
+}
+.participate-list{
+  margin-top:28px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:0;
+}
+.participate-list li{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  border:1px solid var(--line);
+  padding:.5em .85em;
+  border-radius:99px;
+}
+@media (max-width:860px){
+  .section-02-grid{ grid-template-columns:1fr; }
+}
+
+/* section 03 — registro */
+.registro-sub{
+  font-family:var(--font-display);
+  font-style:normal;
+  font-weight:500;
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  color:var(--text-dim);
+  max-width:620px;
+  margin:18px 0 0;
+  line-height:1.35;
+}
+.reel-row .card-media{ width:300px; height:400px; }
+.reel-label{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.reel-label .idx{ color:var(--text-faint); }
+
+/* section 04 — identidades */
+.identidades-row .card-media:nth-child(1){ width:260px; height:340px; }
+.identidades-row .card-media:nth-child(2){ width:340px; height:340px; }
+.identidades-row .card-media:nth-child(3){ width:280px; height:420px; }
+.identidades-row .card-media:nth-child(4){ width:380px; height:300px; }
+.identidades-row .card-media:nth-child(5){ width:260px; height:380px; }
+.identidades-row .card-media:nth-child(6){ width:320px; height:340px; }
+.identidades-row > div{ align-self:flex-end; }
+
+/* section 05 — archivo grid */
+.archivo-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.archivo-cell{
+  position:relative;
+  background:var(--bg);
+  aspect-ratio:3/4;
+  overflow:hidden;
+}
+.archivo-cell img{
+  position:absolute; inset:0;
+  width:100%; height:100%; object-fit:cover;
+  opacity:.55;
+  filter:grayscale(.15);
+  transition:opacity .4s ease, transform .6s ease;
+}
+.archivo-cell:hover img{ opacity:.85; transform:scale(1.04); }
+.archivo-cell-body{
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:18px;
+  background:linear-gradient(180deg, rgba(10,10,10,.05) 0%, rgba(10,10,10,.78) 100%);
+}
+[data-theme="light"] .archivo-cell-body{
+  background:linear-gradient(180deg, rgba(241,236,223,.1) 0%, rgba(20,18,12,.72) 100%);
+}
+.archivo-num{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.06em;
+  color:#cfcabc;
+}
+.archivo-cat{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.3rem;
+  color:#F4F0E6;
+  margin:0 0 6px;
+}
+.archivo-desc{
+  font-size:.82rem;
+  color:rgba(232,224,212,.78);
+  margin:0;
+  max-width:22ch;
+}
+@media (max-width:980px){
+  .archivo-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:520px){
+  .archivo-grid{ grid-template-columns:1fr 1fr; }
+  .archivo-cell{ aspect-ratio:1/1; }
+}
+
+/* section 06 — sobre */
+.sobre-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:clamp(32px,6vw,80px);
+  align-items:start;
+}
+.sobre-lede{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(1.4rem,2.6vw,2rem);
+  line-height:1.28;
+  margin:0;
+}
+.sobre-body p{
+  color:var(--text-dim);
+  font-size:1rem;
+  margin:0 0 1.1em;
+  max-width:560px;
+}
+.sobre-sign{
+  margin-top:28px;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+@media (max-width:860px){
+  .sobre-grid{ grid-template-columns:1fr; }
+}
+
+/* section 07 — contacto */
+.contacto-grid{
+  display:grid;
+  grid-template-columns:0.85fr 1.15fr;
+  gap:clamp(32px,6vw,80px);
+}
+.contacto-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2.4rem,5vw,4rem);
+  margin:0 0 18px;
+  line-height:1;
+}
+.contacto-text{ color:var(--text-dim); max-width:380px; margin:0 0 32px; }
+.social-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line); }
+.social-list li{ border-bottom:1px solid var(--line); }
+.social-list a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+  font-family:var(--font-mono);
+  font-size:.85rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  transition:color .2s ease, padding-left .2s ease;
+}
+.social-list a:hover{ color:var(--accent-text); padding-left:8px; }
+
+.field{ margin-bottom:22px; }
+.field label{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  margin-bottom:8px;
+}
+.field input,
+.field textarea{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--line);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:1.02rem;
+  padding:10px 2px;
+  resize:vertical;
+  transition:border-color .2s ease;
+}
+.field input:focus,
+.field textarea:focus{ border-color:var(--accent); outline:none; }
+.field textarea{ min-height:96px; }
+.form-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:8px;
+}
+.form-note{ font-family:var(--font-mono); font-size:.68rem; color:var(--text-faint); letter-spacing:.04em; }
+@media (max-width:860px){
+  .contacto-grid{ grid-template-columns:1fr; }
+}
+
+/* footer */
+.site-footer{
+  border-top:1px solid var(--line);
+  padding:36px var(--pad) 28px;
+}
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+.footer-row .brand{ font-size:.92rem; }
+.footer-meta{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  text-align:right;
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <a href="#top" class="brand">CYBER<span>BOHEMIO</span></a>
+
+  <nav class="nav-links">
+    <a href="#archivo">Archivo</a>
+    <a href="#registro">Registro</a>
+    <a href="#identidades">Identidades</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo claro" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3 7 7 0 0 0 21 12.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+    <a href="#contacto" class="btn btn-fill">Contacto</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#archivo">Archivo</a>
+  <a href="#registro">Registro</a>
+  <a href="#identidades">Identidades</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contacto">Contacto</a>
+  <div class="mobile-meta">CyberBohemio — Pedro Garciarena, Buenos Aires</div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <video class="hero-media" autoplay="" muted="" loop="" playsinline="" preload="metadata" poster="https://images.pexels.com/videos/8040193/adult-audience-band-bass-8040193.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600">
+    <source src="https://videos.pexels.com/video-files/8040193/8040193-uhd_2732_1440_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+
+  
+  <span class="hero-tag tc" id="heroTimecode">REC 24:51:58</span>
+  <span class="hero-tag coords">34.6037° S · 58.3816° W — BUENOS AIRES</span>
+  
+
+  <div class="hero-content">
+    
+    <h1 class="hero-title" style="
+    font-size: xxx-large;
+  ">Desarrollamos identidad para músicos, bandas y proyectos culturales.</h1>
+    <p class="hero-sub">Acompaño procesos creativos desde la composición y la producción hasta la construcción de universos visuales, registros audiovisuales y experiencias digitales.</p>
+    <div class="hero-services">
+      <span>Producción musical</span>
+      <span>Dirección conceptual</span>
+      <span>Portadas de álbumes</span>
+      <span>Flyers y afiches</span>
+      <span>Canvas para Spotify</span>
+      <span>Registro audiovisual</span>
+      <span>Sitios web para artistas</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn btn-fill">Iniciar un proyecto</a>
+      <a href="#archivo" class="btn btn-ghost" style="border-color:rgba(232,224,212,.3); color:#E8E0D4;">Ver el archivo</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue mono" style="color:rgba(232,224,212,.7); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; flex-direction:column; align-items:center; gap:8px;">
+    <span style="writing-mode:vertical-rl;">---&gt;</span>
+    
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 02 — ACOMPAÑAMIENTO CREATIVO
+     ============================================================ -->
+<section class="section" id="acompanamiento">
+  <div class="wrap">
+    <div class="section-02-grid">
+      <div>
+        <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_02 / 07</span>
+        <h2 class="section-title">Acompaño proyectos artísticos desde la idea hasta la puesta en escena.</h2>
+        <p class="section-text">Trabajo junto a músicos, bandas y proyectos culturales desarrollando conceptos, imágenes y herramientas para que una obra encuentre su identidad.</p>
+        <ul class="participate-list">
+          <li>Composición</li>
+          <li>Producción musical</li>
+          <li>Dirección conceptual</li>
+          <li>Diseño visual</li>
+          <li>Portadas</li>
+          <li>Flyers</li>
+          <li>Canvas Spotify</li>
+          <li>Registro audiovisual</li>
+          <li>Sitios web</li>
+        </ul>
+      </div>
+
+      <div class="scroll-row gallery-02">
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/2263435/pexels-photo-2263435.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Concierto con luces de escenario y multitud">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_014 · CONCIERTO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/8198136/pexels-photo-8198136.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mesa de mezcla en estudio de grabación">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_022 · ESTUDIO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/435840/pexels-photo-435840.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Primer plano de manos tocando guitarra eléctrica">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_031 · GUITARRA</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/32203196/pexels-photo-32203196.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Boceto de mano dibujado a lápiz">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_045 · DIBUJO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/1870438/pexels-photo-1870438.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Camarógrafo filmando un concierto en vivo">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_058 · ESCENARIO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/4132321/pexels-photo-4132321.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Calle nocturna iluminada con luces de neón">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_063 · CIUDAD NOCTURNA</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/34796689/pexels-photo-34796689.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cámara de fotos analógica vintage en primer plano">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_071 · CÁMARA</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/6782324/pexels-photo-6782324.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Multitud en un recital nocturno">
+          <div class="card-media-grad"></div>
+          <span class="archive-tag bl">REC_084 · CULTURA INDEPENDIENTE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 03 — REGISTRO AUDIOVISUAL
+     ============================================================ -->
+<section class="section" id="registro">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_03 / 07</span>
+      <h2 class="section-title">Registro audiovisual.</h2>
+      <p class="section-text">Documentación de ensayos, conciertos, procesos creativos y proyectos culturales utilizando una mirada documental y herramientas digitales contemporáneas.</p>
+      <p class="registro-sub">No busco registrar únicamente lo que ocurre.<br>Busco registrar la atmósfera que lo rodea.</p>
+    </div>
+
+    <div class="scroll-row reel-row">
+      <div>
+        <div class="card-media">
+          <video muted loop playsinline preload="metadata"
+            poster="https://images.pexels.com/photos/8198136/pexels-photo-8198136.jpeg?auto=compress&cs=tinysrgb&w=900"
+            onmouseenter="this.play()" onmouseleave="this.pause()">
+            <source src="https://videos.pexels.com/video-files/5657829/5657829-uhd_2732_1440_25fps.mp4" type="video/mp4">
+          </video>
+          <span class="archive-tag tr">MOV_009</span>
+        </div>
+        <div class="reel-label"><span>Ensayos</span><span class="idx">01/04</span></div>
+      </div>
+
+      <div>
+        <div class="card-media">
+          <video muted loop playsinline preload="metadata"
+            poster="https://images.pexels.com/videos/3657607/free-video-3657607.jpg?auto=compress&cs=tinysrgb&w=900"
+            onmouseenter="this.play()" onmouseleave="this.pause()">
+            <source src="https://videos.pexels.com/video-files/3657607/3657607-hd_1920_1080_30fps.mp4" type="video/mp4">
+          </video>
+          <span class="archive-tag tr">MOV_010</span>
+        </div>
+        <div class="reel-label"><span>Conciertos</span><span class="idx">02/04</span></div>
+      </div>
+
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/20539864/pexels-photo-20539864.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Micrófonos y luces de escenario en blanco y negro, ambiente de backstage">
+          <span class="archive-tag tr">DSC_211</span>
+        </div>
+        <div class="reel-label"><span>Backstage</span><span class="idx">03/04</span></div>
+      </div>
+
+      <div>
+        <div class="card-media">
+          <video muted loop playsinline preload="metadata"
+            poster="https://images.pexels.com/videos/8089229/actress-camera-diversity-female-8089229.jpeg?auto=compress&cs=tinysrgb&w=900"
+            onmouseenter="this.play()" onmouseleave="this.pause()">
+            <source src="https://videos.pexels.com/video-files/8089229/8089229-uhd_2732_1440_25fps.mp4" type="video/mp4">
+          </video>
+          <span class="archive-tag tr">MOV_011</span>
+        </div>
+        <div class="reel-label"><span>Documental</span><span class="idx">04/04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 04 — IDENTIDADES VISUALES
+     ============================================================ -->
+<section class="section" id="identidades">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_04 / 07</span>
+      <h2 class="section-title">Identidades visuales.</h2>
+      <p class="section-text">Diseño sistemas visuales para proyectos musicales y culturales: flyers, portadas, afiches, canvas de Spotify y piezas promocionales.</p>
+    </div>
+
+    <div class="scroll-row identidades-row">
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/27573377/pexels-photo-27573377.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pared cubierta de discos de vinilo coloridos">
+          <span class="archive-tag bl">FLYERS</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/21821336/pexels-photo-21821336.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colección de discos de vinilo vintage en una pared">
+          <span class="archive-tag bl">PORTADAS</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/18867525/pexels-photo-18867525.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Calle nocturna con carteles de neón reflejados en el pavimento">
+          <span class="archive-tag bl">AFICHES</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/6875113/pexels-photo-6875113.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Discos de vinilo colgados en una pared, en blanco y negro">
+          <span class="archive-tag bl">CANVAS SPOTIFY</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/3661650/pexels-photo-3661650.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Siluetas sobre un escenario nocturno con luces de colores">
+          <span class="archive-tag bl">VISUAL PROMO</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/2167382/pexels-photo-2167382.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Músicos en un escenario iluminado por focos de colores">
+          <span class="archive-tag bl">VISUAL PROMO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 05 — ARCHIVO
+     ============================================================ -->
+<section class="section" id="archivo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_05 / 07</span>
+      <h2 class="section-title">Archivo.</h2>
+      <p class="section-text">Un recorrido por las disciplinas que conviven en CyberBohemio. Navegá el archivo cultural completo.</p>
+    </div>
+
+    <div class="archivo-grid">
+      <div class="archivo-cell">
+        <img loading="lazy" src="https://images.pexels.com/photos/435840/pexels-photo-435840.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_01</span>
+          <div>
+            <h3 class="archivo-cat">Música</h3>
+            <p class="archivo-desc">Composición, producción y dirección sonora para proyectos propios y de otros artistas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="archivo-cell">
+        <img loading="lazy" src="https://images.pexels.com/photos/32203196/pexels-photo-32203196.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_02</span>
+          <div>
+            <h3 class="archivo-cat">Dibujo</h3>
+            <p class="archivo-desc">Apuntes, bocetos y estudios visuales que alimentan cada identidad que construyo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="archivo-cell">
+        <img loading="lazy" src="https://images.pexels.com/photos/1495/pexels-photo-1495.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_03</span>
+          <div>
+            <h3 class="archivo-cat">Registro</h3>
+            <p class="archivo-desc">Fotografía y video documental de procesos, ensayos y presentaciones en vivo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="archivo-cell">
+        <img loading="lazy" src="https://images.pexels.com/photos/28993080/pexels-photo-28993080.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_04</span>
+          <div>
+            <h3 class="archivo-cat">Código</h3>
+            <p class="archivo-desc">Sitios, herramientas y experiencias digitales a medida para cada proyecto.</p>
+          </div>
+        </div>
+      </div>
+      <div class="archivo-cell">
+        <img loading="lazy" src="https://images.pexels.com/photos/27573377/pexels-photo-27573377.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_05</span>
+          <div>
+            <h3 class="archivo-cat">Diseño</h3>
+            <p class="archivo-desc">Sistemas visuales, portadas y piezas gráficas para la obra de cada artista.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 06 — SOBRE PEDRO
+     ============================================================ -->
+<section class="section" id="sobre">
+  <div class="wrap">
+    <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_06 / 07</span>
+    <div class="sobre-grid" style="margin-top:24px;">
+      <h2 class="sobre-lede">Pedro Garciarena — desarrollador de software, músico, dibujante y diseñador.</h2>
+      <div class="sobre-body">
+        <p>Actualmente trabajo desarrollando sistemas empresariales y plataformas digitales, pero CyberBohemio nace como un espacio para investigar la relación entre tecnología, cultura e identidad.</p>
+        <p>Me interesa acompañar artistas y proyectos culturales construyendo herramientas, imágenes y narrativas que les permitan expresar mejor su trabajo.</p>
+        <div class="sobre-sign">P. Garciarena — Buenos Aires, AR · CyberBohemio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 07 — CONTACTO
+     ============================================================ -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow"><span class="rec-dot"></span> ARCHIVO_07 / 07</span>
+    <div class="contacto-grid" style="margin-top:24px;">
+      <div>
+        <h2 class="contacto-title">Hablemos.</h2>
+        <p class="contacto-text">Contame en qué estás trabajando. Respondo personalmente cada mensaje.</p>
+        <ul class="social-list">
+          <li><a href="#" rel="noopener">Instagram <span>↗</span></a></li>
+          <li><a href="#" rel="noopener">Spotify <span>↗</span></a></li>
+          <li><a href="#" rel="noopener">YouTube <span>↗</span></a></li>
+          <li><a href="#" rel="noopener">LinkedIn <span>↗</span></a></li>
+          <li><a href="#" rel="noopener">GitHub <span>↗</span></a></li>
+        </ul>
+      </div>
+
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <div class="field">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-proyecto">Proyecto</label>
+          <input id="f-proyecto" name="proyecto" type="text" placeholder="Nombre de tu banda o proyecto">
+        </div>
+        <div class="field">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" required></textarea>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-fill">Enviar consulta</button>
+          <span class="form-note" id="formNote">CYBERBOHEMIO_CONTACTO.TXT</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-row">
+    <a href="#top" class="brand">CYBER<span style="color:var(--accent-text);">BOHEMIO</span></a>
+    <div class="footer-meta">Un archivo cultural de Pedro Garciarena · Buenos Aires, AR · © <span id="year"></span></div>
+  </div>
+</footer>
+
+<script>
+  // ---- header scroll state ----
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if(window.scrollY > 40){ header.classList.add('is-scrolled'); }
+    else{ header.classList.remove('is-scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // ---- mobile nav ----
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileNav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ---- theme toggle ----
+  // NOTE: this demo keeps the theme in memory only (no localStorage),
+  // because the Claude.ai preview sandbox does not support browser storage.
+  // If you host this file on your own server, you can restore persistence
+  // by uncommenting the localStorage lines below.
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  let theme = 'dark';
+  // try { theme = localStorage.getItem('cyberbohemio-theme') || 'dark'; } catch(e) {}
+  body.setAttribute('data-theme', theme);
+
+  themeToggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', theme);
+    themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    // try { localStorage.setItem('cyberbohemio-theme', theme); } catch(e) {}
+  });
+
+  // ---- hero timecode ----
+  const tc = document.getElementById('heroTimecode');
+  const start = Date.now();
+  setInterval(() => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    const hh = String(Math.floor(s/3600)).padStart(2,'0');
+    const mm = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    tc.textContent = `REC ${hh}:${mm}:${ss}`;
+  }, 1000);
+
+  // ---- contact form (placeholder — no backend wired up) ----
+  function handleSubmit(e){
+    e.preventDefault();
+    const note = document.getElementById('formNote');
+    note.textContent = '¡Mensaje recibido! Te respondo a la brevedad.';
+    e.target.reset();
+    return false;
+  }
+
+  // ---- footer year ----
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

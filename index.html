@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberBohemio — Un archivo cultural de Pedro Garciarena</title>
+<meta name="description" content="CyberBohemio: producción musical, dirección conceptual, diseño visual y registro audiovisual para músicos, bandas y proyectos culturales. Buenos Aires.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="site-header">
+  <a href="#top" class="brand">Cyber<span>Bohemio</span></a>
+
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a href="#archivo">Archivo</a>
+    <a href="#registro">Registro</a>
+    <a href="#identidades">Identidades</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo claro" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3 7 7 0 0 0 21 12.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+    <a href="#contacto" class="btn btn-fill header-cta">Contacto</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Menú mobile pantalla completa -->
+<div class="mobile-nav" id="mobile-menu" role="dialog" aria-label="Menú de navegación" aria-hidden="true">
+  <a href="#archivo" class="mobile-menu__link">Archivo</a>
+  <a href="#registro" class="mobile-menu__link">Registro</a>
+  <a href="#identidades" class="mobile-menu__link">Identidades</a>
+  <a href="#sobre" class="mobile-menu__link">Sobre</a>
+  <a href="#contacto" class="mobile-menu__link">Contacto</a>
+  <div class="mobile-meta">CyberBohemio — Pedro Garciarena, Buenos Aires</div>
+</div>
+
+<!-- ============================================================
+     HERO — 100vh, video en loop
+     ============================================================ -->
+<section class="hero" id="top" aria-label="Presentación">
+
+  <video class="hero-media" autoplay="" muted="" loop="" playsinline="" preload="metadata" poster="https://images.pexels.com/photos/2263435/pexels-photo-2263435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920">
+    <source src="assets/videos/Hero_2.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <!-- HUD de metadata — colores fijos, siempre sobre fondo oscuro -->
+  
+  <span class="hero-tag tc" id="hero-timecode" aria-hidden="true">00:08:48</span>
+  <span class="hero-tag coords" aria-hidden="true">34.6037° S · 58.3816° W — BUENOS AIRES</span>
+  <span class="hero-tag file" aria-hidden="true">CYBERBOHEMIO_REEL_001.MOV</span>
+
+  <div class="hero-content" style="
+">
+    
+    <h1 class="hero-title">Desarrollamos identidad para músicos, bandas y proyectos culturales.</h1>
+    <p class="hero-sub">Acompañamos procesos creativos desde la composición y la producción hasta la construcción de universos visuales, registros audiovisuales y experiencias digitales.</p>
+    <div class="hero-services" aria-label="Servicios">
+      <span>Producción musical</span>
+      <span>Dirección conceptual</span>
+      <span>Portadas de álbumes</span>
+      <span>Flyers y afiches</span>
+      <span>Canvas para Spotify</span>
+      <span>Registro audiovisual</span>
+      <span>Sitios web para artistas</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn btn-fill">Iniciar un proyecto</a>
+      <a href="#archivo" class="btn btn-ghost">Ver el archivo</a>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 02 — ACOMPAÑAMIENTO CREATIVO
+     ============================================================ -->
+<section class="section" id="acompanamiento" aria-labelledby="acomp-title">
+  <div class="wrap">
+    <div class="section-02-grid">
+
+      <div>
+        <span class="eyebrow">ARCHIVO_02 / 07</span>
+        <h2 class="section-title" id="acomp-title">Acompaño proyectos artísticos desde la idea hasta la puesta en escena.</h2>
+        <p class="section-text">Trabajo junto a músicos, bandas y proyectos culturales desarrollando conceptos, imágenes y herramientas para que una obra encuentre su identidad.</p>
+        <ul class="participate-list" aria-label="Disciplinas">
+          <li>Composición</li>
+          <li>Producción musical</li>
+          <li>Dirección conceptual</li>
+          <li>Diseño visual</li>
+          <li>Portadas</li>
+          <li>Flyers</li>
+          <li>Canvas Spotify</li>
+          <li>Registro audiovisual</li>
+          <li>Sitios web</li>
+        </ul>
+      </div>
+
+      <div class="scroll-row gallery-02" aria-label="Galería de archivo">
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/2263435/pexels-photo-2263435.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Concierto con luces de escenario y multitud">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_014 · CONCIERTO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/8198136/pexels-photo-8198136.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mesa de mezcla en estudio de grabación">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_022 · ESTUDIO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/435840/pexels-photo-435840.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Primer plano de manos tocando guitarra eléctrica">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_031 · GUITARRA</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/32203196/pexels-photo-32203196.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Boceto de mano dibujado a lápiz">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_045 · DIBUJO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/1870438/pexels-photo-1870438.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Camarógrafo filmando un concierto en vivo">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_058 · ESCENARIO</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/6782324/pexels-photo-6782324.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Multitud en un recital nocturno">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_084 · CULTURA</span>
+        </div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/34796689/pexels-photo-34796689.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cámara de fotos analógica vintage">
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag bl">REC_071 · CÁMARA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 03 — REGISTRO AUDIOVISUAL
+     ============================================================ -->
+<section class="section" id="registro" aria-labelledby="registro-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ARCHIVO_03 / 07</span>
+      <h2 class="section-title" id="registro-title">Registro audiovisual.</h2>
+      <p class="section-text">Documentación de ensayos, conciertos, procesos creativos y proyectos culturales con una mirada documental y herramientas digitales contemporáneas.</p>
+      <p class="registro-sub">No busco registrar únicamente lo que ocurre.<br>Busco registrar la atmósfera que lo rodea.</p>
+    </div>
+
+    <div class="scroll-row reel-row" role="list" aria-label="Categorías de registro">
+
+      <div role="listitem">
+        <div class="card-media js-reel-card" tabindex="0" aria-label="Ensayos">
+          <video class="js-reel-video" muted loop playsinline preload="none"
+            poster="https://images.pexels.com/photos/8198136/pexels-photo-8198136.jpeg?auto=compress&cs=tinysrgb&w=900">
+            <source src="https://videos.pexels.com/video-files/5657829/5657829-uhd_2732_1440_25fps.mp4" type="video/mp4">
+          </video>
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag tr">MOV_009</span>
+        </div>
+        <div class="reel-label"><span>Ensayos</span><span class="idx">01 / 04</span></div>
+      </div>
+
+      <div role="listitem">
+        <div class="card-media js-reel-card" tabindex="0" aria-label="Conciertos">
+          <video class="js-reel-video" muted loop playsinline preload="none"
+            poster="https://images.pexels.com/photos/2263435/pexels-photo-2263435.jpeg?auto=compress&cs=tinysrgb&w=900">
+            <source src="https://videos.pexels.com/video-files/3657607/3657607-hd_1920_1080_30fps.mp4" type="video/mp4">
+          </video>
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag tr">MOV_010</span>
+        </div>
+        <div class="reel-label"><span>Conciertos</span><span class="idx">02 / 04</span></div>
+      </div>
+
+      <div role="listitem">
+        <div class="card-media js-reel-card" tabindex="0" aria-label="Backstage">
+          <img loading="lazy" src="https://images.pexels.com/photos/20539864/pexels-photo-20539864.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Micrófonos y luces de escenario en blanco y negro">
+          <span class="archive-tag tr">DSC_211</span>
+        </div>
+        <div class="reel-label"><span>Backstage</span><span class="idx">03 / 04</span></div>
+      </div>
+
+      <div role="listitem">
+        <div class="card-media js-reel-card" tabindex="0" aria-label="Documental">
+          <video class="js-reel-video" muted loop playsinline preload="none"
+            poster="https://images.pexels.com/photos/1870438/pexels-photo-1870438.jpeg?auto=compress&cs=tinysrgb&w=900">
+            <source src="https://videos.pexels.com/video-files/8089229/8089229-uhd_2732_1440_25fps.mp4" type="video/mp4">
+          </video>
+          <div class="card-media-grad" aria-hidden="true"></div>
+          <span class="archive-tag tr">MOV_011</span>
+        </div>
+        <div class="reel-label"><span>Documental</span><span class="idx">04 / 04</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 04 — IDENTIDADES VISUALES
+     ============================================================ -->
+<section class="section" id="identidades" aria-labelledby="identidades-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ARCHIVO_04 / 07</span>
+      <h2 class="section-title" id="identidades-title">Identidades visuales.</h2>
+      <p class="section-text">Sistemas visuales para proyectos musicales y culturales: flyers, portadas, afiches, canvas de Spotify y piezas promocionales. Un lenguaje construido a medida de cada obra.</p>
+    </div>
+
+    <div class="scroll-row identidades-row" aria-label="Galería de identidades visuales">
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/27573377/pexels-photo-27573377.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pared cubierta de discos de vinilo coloridos">
+          <span class="archive-tag bl">FLYERS</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/21821336/pexels-photo-21821336.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colección de discos de vinilo vintage en una pared">
+          <span class="archive-tag bl">PORTADAS</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/18867525/pexels-photo-18867525.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Calle nocturna con lluvia">
+          <span class="archive-tag bl">AFICHES</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/6875113/pexels-photo-6875113.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Discos de vinilo colgados en una pared en blanco y negro">
+          <span class="archive-tag bl">CANVAS SPOTIFY</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/3661650/pexels-photo-3661650.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Siluetas sobre un escenario nocturno">
+          <span class="archive-tag bl">VISUAL PROMO</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-media">
+          <img loading="lazy" src="https://images.pexels.com/photos/2167382/pexels-photo-2167382.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Músicos en un escenario iluminado por focos de colores">
+          <span class="archive-tag bl">VISUAL PROMO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 05 — ARCHIVO
+     ============================================================ -->
+<!-- <section class="section" id="archivo" aria-labelledby="archivo-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ARCHIVO_05 / 07</span>
+      <h2 class="section-title" id="archivo-title">Archivo.</h2>
+      <p class="section-text">Un recorrido por las disciplinas que conviven en CyberBohemio. Cinco territorios que se cruzan y se alimentan.</p>
+    </div>
+
+    <div class="archivo-grid" role="list">
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/435840/pexels-photo-435840.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_01</span>
+          <div>
+            <h3 class="archivo-cat">Música</h3>
+            <p class="archivo-desc">Composición, producción y dirección sonora para proyectos propios y de otros artistas.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/32203196/pexels-photo-32203196.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_02</span>
+          <div>
+            <h3 class="archivo-cat">Dibujo</h3>
+            <p class="archivo-desc">Apuntes, bocetos y estudios visuales que alimentan cada identidad que construyo.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/1495/pexels-photo-1495.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_03</span>
+          <div>
+            <h3 class="archivo-cat">Registro</h3>
+            <p class="archivo-desc">Fotografía y video documental de procesos, ensayos y presentaciones en vivo.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/28993080/pexels-photo-28993080.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_04</span>
+          <div>
+            <h3 class="archivo-cat">Código</h3>
+            <p class="archivo-desc">Sitios, herramientas y experiencias digitales a medida para cada proyecto.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/27573377/pexels-photo-27573377.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">ARCH_05</span>
+          <div>
+            <h3 class="archivo-cat">Diseño</h3>
+            <p class="archivo-desc">Sistemas visuales, portadas y piezas gráficas para la obra de cada artista.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section> -->
+
+<!-- ============================================================
+     SECCIÓN 05 — DESTRABAR UNA OBRA
+     ============================================================ -->
+<section class="section" id="archivo" aria-labelledby="archivo-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">PROCESO_05 / 07</span>
+      <h2 class="section-title" id="archivo-title">Destrabar una obra.</h2>
+      <p class="section-text">
+        Cada proyecto artístico se detiene en un lugar distinto. A veces falta una canción,
+        una forma sonora, una identidad visual, una banda, una fecha, una imagen o un registro.
+        Trabajo sobre ese punto exacto para que la idea pueda salir al mundo con carácter propio.
+      </p>
+    </div>
+
+    <div class="archivo-grid" role="list">
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/435840/pexels-photo-435840.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_01</span>
+          <div>
+            <h3 class="archivo-cat">Composición</h3>
+            <p class="archivo-desc">Canciones, letras, melodías y primeras ideas. Encontrar el núcleo emocional de la obra.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_02</span>
+          <div>
+            <h3 class="archivo-cat">Producción</h3>
+            <p class="archivo-desc">Arreglos, grabación, dirección sonora y decisiones estéticas para transformar una idea en pieza terminada.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/709551/pexels-photo-709551.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_03</span>
+          <div>
+            <h3 class="archivo-cat">Colaboración</h3>
+            <p class="archivo-desc">Ensayos, músicos, arreglistas e invitados. Reunir las personas necesarias para que la obra crezca.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_04</span>
+          <div>
+            <h3 class="archivo-cat">Gestión</h3>
+            <p class="archivo-desc">Planificación, recursos, fechas, espacios y producción ejecutiva. Hacer que el proyecto sea posible.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/27573377/pexels-photo-27573377.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_05</span>
+          <div>
+            <h3 class="archivo-cat">Identidad</h3>
+            <p class="archivo-desc">Portadas, dibujos, fotografía y sistemas visuales. Darle a la obra una imagen reconocible.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/167491/pexels-photo-167491.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_06</span>
+          <div>
+            <h3 class="archivo-cat">Puesta en escena</h3>
+            <p class="archivo-desc">Conciertos, performance, presencia y experiencia en vivo. La obra frente al público.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archivo-cell" role="listitem">
+        <img loading="lazy" src="https://images.pexels.com/photos/1495/pexels-photo-1495.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+        <div class="archivo-cell-body">
+          <span class="archivo-num">PROC_07</span>
+          <div>
+            <h3 class="archivo-cat">Archivo</h3>
+            <p class="archivo-desc">Fotografía, video y documentación del proceso. Construir memoria alrededor de lo que sucede.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 06 — SOBRE PEDRO
+     ============================================================ -->
+<section class="section" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap">
+    <span class="eyebrow">ARCHIVO_06 / 07</span>
+    <div class="sobre-grid">
+      <h2 class="sobre-lede" id="sobre-title">Pedro Garciarena — desarrollador de software, músico, dibujante y diseñador.</h2>
+      <div class="sobre-body">
+        <p>Actualmente trabajo desarrollando sistemas empresariales y plataformas digitales, pero CyberBohemio nace como un espacio para investigar la relación entre tecnología, cultura e identidad.</p>
+        <p>Me interesa acompañar artistas y proyectos culturales construyendo herramientas, imágenes y narrativas que les permitan expresar mejor su trabajo. No es producción en serie: es un acompañamiento creativo, hecho desde adentro de cada proyecto.</p>
+        <p>Buenos Aires, Argentina.</p>
+        <div class="sobre-sign">P. Garciarena — Buenos Aires, AR · CyberBohemio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN 07 — CONTACTO
+     ============================================================ -->
+<section class="section" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <span class="eyebrow">ARCHIVO_07 / 07</span>
+    <div class="contacto-grid">
+
+      <div>
+        <h2 class="contacto-title" id="contacto-title">Hablemos.</h2>
+        <p class="contacto-text">Contame en qué estás trabajando. Respondo personalmente cada mensaje.</p>
+        <ul class="social-list" aria-label="Redes sociales">
+          <li><a href="#" rel="noopener noreferrer" target="_blank">Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#" rel="noopener noreferrer" target="_blank">Spotify <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#" rel="noopener noreferrer" target="_blank">YouTube <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <form id="contact-form" novalidate aria-label="Formulario de contacto">
+        <div class="field">
+          <label for="field-nombre">Nombre</label>
+          <input id="field-nombre" name="nombre" type="text" required aria-required="true" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="field-email">Email</label>
+          <input id="field-email" name="email" type="email" required aria-required="true" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="field-proyecto">Proyecto</label>
+          <input id="field-proyecto" name="proyecto" type="text" placeholder="Nombre de tu banda o proyecto">
+        </div>
+        <div class="field">
+          <label for="field-mensaje">Mensaje</label>
+          <textarea id="field-mensaje" name="mensaje" required aria-required="true" rows="4"></textarea>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-fill">Enviar consulta</button>
+          <span class="form-note" id="form-status" role="alert" aria-live="polite">CYBERBOHEMIO_CONTACTO.TXT</span>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-row wrap">
+    <a href="#top" class="brand">Cyber<span>Bohemio</span></a>
+    <div class="footer-meta">Un archivo cultural de Pedro Garciarena · Buenos Aires, AR · © <span id="year"></span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
