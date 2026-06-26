@@ -647,31 +647,28 @@ h1, h2, h3, h4 {
 /* ----------------------------------------------------------
    16. SECCIÓN 05 — ARCHIVO (grid editorial)
    ---------------------------------------------------------- */
-.archivo-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
+.archivo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:0;
+  width:100%;
+  height:100%;
 }
 
-.archivo-cell {
-  position: relative;
-  background: var(--bg);
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  cursor: default;
+.archivo-cell{
+  position:relative;
+  min-height:320px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
 }
 
-.archivo-cell img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  opacity: .5;
-  filter: grayscale(.2);
-  transition: opacity .4s ease, transform .6s ease;
+.archivo-cell img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 .archivo-cell:hover img { opacity: .8; transform: scale(1.04); }
 
@@ -909,33 +906,145 @@ h1, h2, h3, h4 {
 @media (max-width: 480px) {
   .archivo-grid { grid-template-columns: 1fr; }
 }
+/* ==========================================================
+   SECCIÓN 05 — GRILLA EDITORIAL
+   ========================================================== */
 
-@media (max-width: 1100px) {
-  .archivo-layout {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .archivo-intro {
-    grid-column: span 3;
-  }
-
-  .archivo-cell,
-  .archivo-cell:nth-of-type(n) {
-    grid-column: auto;
-  }
+.archivo-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(620px, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
 }
 
-@media (max-width: 720px) {
+.archivo-intro {
+  position: sticky;
+  top: 120px;
+}
+
+.archivo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 255px;
+  border-top: 1px solid rgba(245, 226, 180, 0.22);
+  border-left: 1px solid rgba(245, 226, 180, 0.22);
+}
+
+.archivo-cell {
+  position: relative;
+  overflow: hidden;
+  min-height: 255px;
+  height: 255px;
+  border-right: 1px solid rgba(245, 226, 180, 0.22);
+  border-bottom: 1px solid rgba(245, 226, 180, 0.22);
+}
+
+.archivo-cell img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .42;
+  filter: grayscale(15%) sepia(25%);
+}
+
+.archivo-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(45, 12, 9, .9),
+    rgba(45, 12, 9, .15)
+  );
+  z-index: 1;
+}
+
+.archivo-cell-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.archivo-num {
+  font-size: .65rem;
+  letter-spacing: .08em;
+}
+
+.archivo-cat {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.05;
+  margin-bottom: .5rem;
+}
+
+.archivo-desc {
+  font-size: .76rem;
+  line-height: 1.35;
+  max-width: 24ch;
+}
+
+/* Archivo ocupa toda la fila inferior */
+.archivo-cell:nth-child(7) {
+  grid-column: 1 / -1;
+  height: 220px;
+  min-height: 220px;
+}
+
+.archivo-cell:nth-child(7) .archivo-cell-body {
+  min-height: 220px;
+}
+
+.archivo-cell:nth-child(7) .archivo-desc {
+  max-width: 50ch;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
   .archivo-layout {
     grid-template-columns: 1fr;
   }
 
   .archivo-intro {
-    grid-column: auto;
-    padding: 1.5rem 0;
+    position: static;
   }
 
-  .archivo-cell {
+  .archivo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .archivo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archivo-cell:nth-child(7) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .archivo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archivo-cell,
+  .archivo-cell:nth-child(7) {
+    grid-column: auto;
+    height: auto;
     min-height: 280px;
   }
+}
+
+.card-media video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
